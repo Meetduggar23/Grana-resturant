@@ -39,6 +39,17 @@ const gallery = [
 export default function Home() {
   const [tab, setTab] = useState("For the Table");
   const [navOpen, setNavOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Navbar starts fully transparent over the hero video, then solidifies on scroll
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const solidNav = scrolled || navOpen;
 
   // Reveal sections on scroll
   useEffect(() => {
@@ -65,14 +76,26 @@ export default function Home() {
   return (
     <main>
       {/* Navbar */}
-      <header className="fixed top-0 inset-x-0 z-50 bg-cream/95 md:bg-cream/90 backdrop-blur border-b border-burgundy/10">
+      <header
+        className={`fixed top-0 inset-x-0 z-50 border-b transition-colors duration-300 ${
+          solidNav
+            ? "bg-cream/95 backdrop-blur border-burgundy/10 shadow-sm"
+            : "bg-transparent border-transparent"
+        }`}
+      >
         <nav className="max-w-6xl mx-auto px-4 sm:px-5 py-3">
           <div className="flex items-center justify-between">
             <a href="#top" className="flex items-center gap-2 sm:gap-3" onClick={() => setNavOpen(false)}>
               <img src="/logo.png" alt="Grana logo" className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover" />
-              <span className="text-xl sm:text-2xl italic text-burgundy">grana.</span>
+              <span className={`text-xl sm:text-2xl italic transition-colors duration-300 ${solidNav ? "text-burgundy" : "text-cream"}`}>
+                grana.
+              </span>
             </a>
-            <div className="hidden md:flex gap-8 text-sm tracking-widest uppercase">
+            <div
+              className={`hidden md:flex gap-8 text-sm tracking-widest uppercase transition-colors duration-300 ${
+                solidNav ? "text-burgundy" : "text-cream"
+              }`}
+            >
               <a className="nav-link" href="#brand">The Brand</a>
               <a className="nav-link" href="#menu">Menu</a>
               <a className="nav-link" href="#real-menu">Full Menu</a>
@@ -80,10 +103,21 @@ export default function Home() {
               <a className="nav-link" href="#visit">Visit Us</a>
             </div>
             <div className="flex items-center gap-2">
-              <a href="tel:+919021338564" className="btn-smooth hidden sm:inline-block bg-burgundy text-cream px-4 md:px-5 py-2 rounded-full text-xs md:text-sm tracking-wide">
+              <a
+                href="tel:+919021338564"
+                className={`btn-smooth hidden sm:inline-block px-4 md:px-5 py-2 rounded-full text-xs md:text-sm tracking-wide transition-colors duration-300 ${
+                  solidNav ? "bg-burgundy text-cream" : "bg-gold text-burgundy"
+                }`}
+              >
                 Reserve a Table
               </a>
-              <a href="tel:+919021338564" aria-label="Call to reserve" className="sm:hidden btn-smooth bg-burgundy text-cream p-2.5 rounded-full">
+              <a
+                href="tel:+919021338564"
+                aria-label="Call to reserve"
+                className={`sm:hidden btn-smooth p-2.5 rounded-full transition-colors duration-300 ${
+                  solidNav ? "bg-burgundy text-cream" : "bg-gold text-burgundy"
+                }`}
+              >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                   <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z" />
                 </svg>
@@ -93,7 +127,7 @@ export default function Home() {
                 onClick={() => setNavOpen((open) => !open)}
                 aria-label={navOpen ? "Close menu" : "Open menu"}
                 aria-expanded={navOpen}
-                className="md:hidden text-burgundy p-2"
+                className={`md:hidden p-2 transition-colors duration-300 ${solidNav ? "text-burgundy" : "text-cream"}`}
               >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                   {navOpen ? (
