@@ -173,7 +173,7 @@ export default function Home() {
       {/* Hero with background video */}
       <section
         id="top"
-        className="relative min-h-[100svh] flex flex-col items-center justify-center text-center px-5 pt-24 pb-16 overflow-hidden text-cream"
+        className="relative min-h-[100svh] flex flex-col items-center justify-center text-center px-5 pt-24 pb-16 overflow-hidden text-cream bg-[#120f0d]"
       >
         <video
           className="hero-video absolute inset-0 w-full h-full object-cover"

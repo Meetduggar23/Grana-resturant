@@ -52,7 +52,12 @@ section[id] { scroll-margin-top: 72px; }
   from { transform: scale(1.08); }
   to { transform: scale(1); }
 }
-.hero-video { animation: slowZoom 14s ease-out both; }
+.hero-video { animation: slowZoom 14s ease-out both; background: #120f0d; }
+
+/* Phones: show the entire video frame instead of cropping it (the clip is 9:16) */
+@media (max-width: 640px), (max-height: 500px) {
+  .hero-video { object-fit: contain; animation: none; }
+}
 
 /* Soft pulsing scroll cue */
 @keyframes scrollCue {
